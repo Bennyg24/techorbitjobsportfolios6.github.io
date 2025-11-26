@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning Engineer Portfolio - Ben Thomas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- ML Engineer Design: Futuristic, High-Tech, Precision --- */
+        :root {
+            --ml-primary: #0A1931; /* Deepest Navy/Almost Black */
+            --ml-secondary: #00ADB5; /* Neon Cyan/Aqua */
+            --ml-accent: #394867; /* Muted Blue-Gray */
+            --ml-background: #1B2A4A; /* Dark Blue Background */
+            --ml-text: #EEEEEE; /* Light Gray Text */
+            --ml-code-text: #FF6700; /* Orange for code emphasis */
+            --ml-card-bg: #1B2A4A;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--ml-text);
+            background: var(--ml-primary);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--ml-secondary);
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: var(--ml-secondary);
+            text-shadow: 0 0 5px var(--ml-secondary);
+        }
+
+        /* --- Global Elements --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .section-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 2.8em;
+            color: var(--ml-secondary);
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            text-transform: uppercase;
+        }
+        .section-title::after {
+            content: '>>>';
+            display: block;
+            font-size: 0.5em;
+            line-height: 0.1;
+            color: var(--ml-accent);
+            margin-top: 10px;
+        }
+
+        /* --- Navigation Bar --- */
+        .ml-nav {
+            background: var(--ml-primary);
+            padding: 18px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .ml-nav .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ml-nav .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.5em;
+            color: var(--ml-code-text);
+        }
+        .ml-nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        .ml-nav ul li a {
+            margin-left: 30px;
+            font-weight: 400;
+            color: var(--ml-text);
+            font-size: 1em;
+            text-transform: uppercase;
+        }
+        .ml-nav ul li a:hover {
+            color: var(--ml-secondary);
+        }
+
+        /* --- Header/Hero Section --- */
+        .ml-header {
+            background: var(--ml-background);
+            padding: 100px 0 60px;
+            text-align: center;
+            border-bottom: 5px solid var(--ml-secondary);
+        }
+
+        .profile-img-container {
+            margin-bottom: 25px;
+        }
+        .profile-img-container img {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 4px solid var(--ml-secondary); 
+            box-shadow: 0 0 0 8px var(--ml-accent), 0 0 30px rgba(0, 173, 181, 0.7); /* Neon glow */
+            object-fit: cover;
+        }
+
+        #dynamicGreeting {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--ml-text);
+        }
+
+        .ml-header h1 {
+            font-size: 3.5em;
+            color: white;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+        .ml-header h2 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.6em;
+            font-weight: 400;
+            color: var(--ml-secondary);
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+        }
+        .ml-header p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            color: var(--ml-text);
+        }
+
+        .ml-btn {
+            display: inline-block;
+            background: var(--ml-secondary);
+            color: var(--ml-primary);
+            padding: 14px 35px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        .ml-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Skills Section --- */
+        .ml-section {
+            padding: 70px 0;
+            text-align: center;
+            background: var(--ml-primary);
+        }
+
+        .ml-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .ml-skill-card {
+            background: var(--ml-card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: left;
+            border: 1px solid var(--ml-accent);
+            transition: border-color 0.3s ease;
+        }
+        .ml-skill-card:hover {
+            border-color: var(--ml-secondary);
+            box-shadow: 0 0 15px rgba(0, 173, 181, 0.3);
+        }
+        .ml-skill-card h3 {
+            font-family: 'Space Mono', monospace;
+            color: var(--ml-secondary);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        .ml-skill-card p {
+            font-family: var(--ml-mono-font);
+            color: var(--ml-text);
+            font-size: 0.9em;
+        }
+
+        /* --- Projects Section --- */
+        .ml-projects-section {
+            background: var(--ml-background);
+        }
+        .ml-project-card {
+            background: var(--ml-primary);
+            border-radius: 8px;
+            padding: 35px;
+            margin: 30px auto;
+            max-width: 900px;
+            text-align: left;
+            border-left: 5px solid var(--ml-code-text);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+        .ml-project-card h3 {
+            font-family: 'Space Mono', monospace;
+            color: var(--ml-secondary);
+            font-size: 1.7em;
+            margin-bottom: 10px;
+        }
+        .ml-project-card p {
+            color: var(--ml-text);
+            margin-bottom: 20px;
+        }
+        .ml-project-links a {
+            padding: 10px 20px;
+            margin-right: 15px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.9em;
+            background: var(--ml-secondary);
+            color: var(--ml-primary);
+            text-transform: uppercase;
+        }
+        .ml-project-links a.code-link {
+            background: var(--ml-code-text);
+        }
+        .ml-project-links a:hover {
+            opacity: 0.9;
+        }
+
+        /* --- Footer --- */
+        .ml-footer {
+            background: var(--ml-primary);
+            color: var(--ml-text);
+            text-align: center;
+            padding: 35px 0;
+            border-top: 2px solid var(--ml-accent);
+        }
+        .ml-footer .social-links a {
+            color: var(--ml-secondary);
+            font-size: 1.2em;
+            margin: 0 15px;
+        }
+        .ml-footer p {
+            margin-top: 20px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* --- Responsiveness --- */
+        @media (max-width: 768px) {
+            .ml-nav .nav-content {
+                flex-direction: column;
+            }
+            .ml-nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .ml-header h1 {
+                font-size: 3em;
+            }
+            .ml-header h2 {
+                font-size: 1.4em;
+            }
+            .section-title {
+                font-size: 2.2em;
+            }
+            .ml-skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="ml-nav">
+        <div class="container nav-content">
+            <div class="logo">BEN_THOMAS_ML</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Stack</a></li>
+                <li><a href="#projects">Models</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="about" class="ml-header">
+        <div class="container">
+            <div class="profile-img-container">
+                <img src="https://techorbitjobs.com/wp-content/uploads/2025/10/testimonial-10.png" alt="Ben Thomas Profile Picture">
+            </div>
+            
+            <div id="dynamicGreeting"></div>
+            
+            <h1>I'm Ben Thomas</h1>
+            <h2>🧠 Machine Learning Engineer | Deploying Scalable AI Solutions</h2>
+            <p>I build, train, and deploy production-ready ML models, specializing in deep learning, MLOps, and optimizing algorithms for latency and accuracy in cloud environments. 
+ I am skilled in designing, developing, and optimizing data-driven models that power intelligent systems.
+Skilled in deep learning, computer vision, and natural language processing, with
+proven success in transforming large datasets into actionable insights. Adept at
+collaborating with multidisciplinary teams to deliver scalable, high-performance AI
+solutions. Demonstrated expertise in Python, TensorFlow, PyTorch, and C++,
+consistently improving system accuracy and efficiency by measurable margins.</p>
+            <a href="https://drive.google.com/uc?export=download&id=1PpjzXoml1ssczTqHSO2YE34dAyw-o3bm" class="ml-btn" download>View ML Resume</a>
+        </div>
+    </header>
+
+    <section id="skills" class="ml-section">
+        <div class="container">
+            <h2 class="section-title">🛠️ Core Capabilities</h2>
+            <div class="ml-skills-grid">
+                <div class="ml-skill-card">
+                    <h3>Frameworks</h3>
+                    <p>PyTorch, TensorFlow, Scikit-learn, Keras</p>
+                </div>
+                <div class="ml-skill-card">
+                    <h3>MLOps & Deployment</h3>
+                    <p>Docker, Kubernetes, AWS SageMaker, MLflow, CI/CD</p>
+                </div>
+                <div class="ml-skill-card">
+                    <h3>Deep Learning</h3>
+                    <p>CNNs, RNNs/LSTMs, Transformers (NLP), Computer Vision</p>
+                </div>
+                <div class="ml-skill-card">
+                    <h3>Languages & Tools</h3>
+                    <p>Python (Advanced), SQL, Spark, Git</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="ml-section ml-projects-section">
+        <div class="container">
+            <h2 class="section-title">🔬 Key Model Deployments</h2>
+
+            <div class="ml-project-card">
+                <h3>Real-Time Defect Detection System (Computer Vision)</h3>
+                <p>Developed and deployed a YOLOv5 model on an edge device to detect manufacturing defects on an assembly line. Achieved 98% accuracy and 50ms inference time, integrated via a REST API endpoint.</p>
+                <div class="ml-project-links">
+                    <a href="[Link to API Documentation]" target="_blank">View API Docs</a>
+                    <a href="[Link to Training Notebook]" target="_blank" class="code-link">Code</a>
+                </div>
+            </div>
+
+            <div class="ml-project-card">
+                <h3>Customer Sentiment Analysis Pipeline (Transformers)</h3>
+                <p>Built an end-to-end MLOps pipeline using MLflow and Kubernetes to continuously train and deploy a BERT-based model for classifying customer reviews with high precision.</p>
+                <div class="ml-project-links">
+                    <a href="[Link to MLOps Dashboard Screenshot]" target="_blank">MLOps Flow</a>
+                    <a href="[Link to Model Cards]" target="_blank" class="code-link">Model Card</a>
+                </div>
+            </div>
+
+            <div class="ml-project-card">
+                <h3>High-Throughput Recommendation Engine (AWS SageMaker)</h3>
+                <p>Optimized a collaborative filtering model to serve 10,000 requests per second using optimized data structures and SageMaker endpoints, reducing latency by 75% compared to baseline.</p>
+                <div class="ml-project-links">
+                    <a href="[Link to Performance Metrics]" target="_blank">Metrics Report</a>
+                    <a href="[Link to Deployment Script]" target="_blank" class="code-link">Deployment Script</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer id="contact" class="ml-footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="[LinkedIn URL]" target="_blank">LinkedIn</a> | 
+                <a href="[GitHub URL]" target="_blank">GitHub</a> | 
+                <a href="mailto:ben.thomas@example.com">Email</a>
+            </div>
+            <p>&copy; 2025 Ben Thomas | Engineered Intelligence.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const greetingElement = document.getElementById('dynamicGreeting');
+            const date = new Date();
+            const hour = date.getHours();
+            let greeting;
+
+            if (hour < 12) {
+                greeting = 'Good morning!';
+            } else if (hour < 18) {
+                greeting = 'Good afternoon!';
+            } else {
+                greeting = 'Good evening!';
+            }
+
+            if (greetingElement) {
+                greetingElement.textContent = greeting + ' Welcome to my portfolio,';
+            }
+        });
+    </script>
+</body>
+</html>
